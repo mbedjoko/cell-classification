@@ -1,156 +1,50 @@
-# 🧬 Cell Classification Using Deep Learning
+# 🧬 Malaria Cell Classification with Transfer Learning
 
-This project presents a **cell image classification pipeline** implemented in a **Jupyter Notebook**.
-The objective is to classify different cell types from image data using **machine learning / deep learning techniques**.
+Classifies microscope images of blood cells as **Parasitized** (infected with the malaria parasite) or **Uninfected**, using a pretrained **MobileNetV2** network in TensorFlow/Keras.
 
-The project follows a typical **end-to-end workflow**, from data preprocessing to model training and evaluation, and is intended for **educational, research, and portfolio purposes**.
+The whole pipeline lives in one notebook: [`cell-classification.ipynb`](cell-classification.ipynb), built to run on Kaggle.
 
----
+## Dataset
 
-## 📌 Motivation
+[Malaria Cell Images](https://www.kaggle.com/datasets/iarunava/cell-images-for-detecting-malaria) (NIH / Lister Hill National Center): **27,558** segmented red-blood-cell images, perfectly balanced (13,779 Parasitized and 13,779 Uninfected).
 
-Cell classification from microscopy images is a fundamental task in:
-
-* Biomedical image analysis
-* Computational biology
-* Medical decision-support systems
-
-Automating this process using machine learning helps improve **accuracy, reproducibility, and scalability** compared to manual inspection.
-
----
-
-## 🎯 Objectives
-
-The main objectives of this project are to:
-
-* Load and preprocess cell image data
-* Explore and visualize image samples
-* Build a classification model
-* Train and evaluate the model performance
-* Generate predictions on image data
-
----
-
-## 📓 Project Implementation
-
-The entire implementation is contained in the following file:
-
-* **`cell-classification.ipynb`**
-
-The notebook typically includes:
-
-* Dataset loading and preprocessing
-* Image visualization
-* Model definition
-* Training and validation steps
-* Evaluation and predictions
-
-⚠️ *Exact dataset details, model architecture, and hyperparameters should be verified directly in the notebook.*
-
----
-
-## 🛠️ Methodology (High-Level)
-
-The workflow follows these standard steps:
-
-1. **Data Preparation**
-
-   * Loading image data
-   * Preprocessing (resizing, normalization, etc.)
-
-2. **Exploratory Analysis**
-
-   * Visual inspection of cell images
-
-3. **Model Development**
-
-   * Definition of a classification model (e.g. CNN)
-
-4. **Training**
-
-   * Model training on labeled data
-
-5. **Evaluation**
-
-   * Performance evaluation using appropriate metrics
-
----
-
-## 🧰 Technologies Used
-
-This project is implemented using common tools for image-based machine learning:
-
-* Python
-* Jupyter Notebook
-* NumPy
-* Matplotlib
-* A deep learning framework such as **TensorFlow/Keras or PyTorch**
-
-⚠️ *The exact libraries and versions should be confirmed inside the notebook.*
-
----
-
-## 📁 Repository Structure
+On Kaggle, add the dataset as `cell-images`. The class folders are at:
 
 ```
-cell-classification/
-├── cell-classification.ipynb
-└── README.md
+/kaggle/input/cell-images/cell_images/cell_images/
+├── Parasitized/
+└── Uninfected/
 ```
 
----
+## Approach
 
-## 🚀 How to Run the Project
+1. **Exploration**: count the images per class and visualize samples.
+2. **Data pipeline**: `image_dataset_from_directory`, images resized to 224×224, a 70/30 split, and the 30% halved into validation and test sets.
+3. **Model**: MobileNetV2 pretrained on ImageNet with the base frozen, then
+   `Rescaling → MobileNetV2 → GlobalAveragePooling → Dense(128, ReLU) → Dropout(0.5) → Dense(1, sigmoid)`
+4. **Training**: Adam with binary cross-entropy for 15 epochs, plotting the accuracy and loss curves.
+5. **Evaluation**: test accuracy, classification report and confusion matrix.
+6. **Augmented variant**: `ImageDataGenerator` with rotation, shifts, shear, zoom and flips.
+7. **Export**: the model is saved as `parasite_classifier_mobilenetv2.keras`.
 
-### 1️⃣ Clone the repository
+## Results
+
+> An earlier version of the notebook pointed at the wrong folder, so Keras saw only **one class** and reported a meaningless 100% accuracy. This is now fixed and the stale outputs were cleared. Re-run the notebook to get real metrics. Published results with this dataset are typically around 95–97% accuracy.
+
+## Run it
+
+**On Kaggle (recommended):** create a notebook, add the *cell-images* dataset, enable a GPU, and **Run All**.
+
+**Locally:**
 
 ```bash
-git clone https://github.com/mbedjoko/cell-classification.git
-cd cell-classification
+pip install -r requirements.txt
+# download the dataset and put Parasitized/ and Uninfected/ under ./cell_images/
+jupyter notebook cell-classification.ipynb
 ```
 
-### 2️⃣ Open the notebook
+Then set `base_dir` in the first code cell to `cell_images`.
 
-* Launch **Jupyter Notebook** or **JupyterLab**
-* Open `cell-classification.ipynb`
+## Tech
 
-### 3️⃣ Install dependencies
-
-* Install the Python packages required by the notebook
-* Dependencies can be identified by reviewing the import statements in the notebook
-
-### 4️⃣ Run the notebook
-
-* Execute the cells sequentially to reproduce the results
-
----
-
-## 📊 Results
-
-The notebook produces:
-
-* Trained classification models
-* Visual outputs (plots, predictions, etc.)
-
-⚠️ *Specific performance metrics (accuracy, loss, etc.) are not documented here and should be reviewed directly in the notebook output.*
-
----
-
-## 👤 Author
-
-**Mike Bedjoks**
-GitHub: [https://github.com/mbedjoko](https://github.com/mbedjoko)
-
----
-
-## 📌 Notes
-
-* This project is suitable as a **portfolio project** for machine learning and data science roles
-* It can be extended with:
-
-  * A requirements file (`requirements.txt`)
-  * Model performance metrics
-  * Dataset documentation
-  * A web or API deployment
-
----
+Python · TensorFlow / Keras · scikit-learn · OpenCV · NumPy · pandas · Matplotlib · Seaborn
