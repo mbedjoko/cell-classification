@@ -1,4 +1,4 @@
-# 🧬 Cell Classification Using Deep Learning
+# Cell Classification Using Deep Learning
 
 This project presents a **cell image classification pipeline** implemented in a **Jupyter Notebook**.
 The objective is to classify different cell types from image data using **machine learning / deep learning techniques**.
@@ -7,7 +7,7 @@ The project follows a typical **end-to-end workflow**, from data preprocessing t
 
 ---
 
-## 📌 Motivation
+## Motivation
 
 Cell classification from microscopy images is a fundamental task in:
 
@@ -19,7 +19,7 @@ Automating this process using machine learning helps improve **accuracy, reprodu
 
 ---
 
-## 🎯 Objectives
+## Objectives
 
 The main objectives of this project are to:
 
@@ -31,7 +31,7 @@ The main objectives of this project are to:
 
 ---
 
-## 📓 Project Implementation
+## Project Implementation
 
 The entire implementation is contained in the following file:
 
@@ -45,11 +45,11 @@ The notebook typically includes:
 * Training and validation steps
 * Evaluation and predictions
 
-⚠️ *Exact dataset details, model architecture, and hyperparameters should be verified directly in the notebook.*
+*Exact dataset details, model architecture, and hyperparameters should be verified directly in the notebook.*
 
 ---
 
-## 🛠️ Methodology (High-Level)
+## Methodology (High-Level)
 
 The workflow follows these standard steps:
 
@@ -76,7 +76,7 @@ The workflow follows these standard steps:
 
 ---
 
-## 🧰 Technologies Used
+## Technologies Used
 
 This project is implemented using common tools for image-based machine learning:
 
@@ -86,11 +86,11 @@ This project is implemented using common tools for image-based machine learning:
 * Matplotlib
 * A deep learning framework such as **TensorFlow/Keras or PyTorch**
 
-⚠️ *The exact libraries and versions should be confirmed inside the notebook.*
+*The exact libraries and versions should be confirmed inside the notebook.*
 
 ---
 
-## 📁 Repository Structure
+## Repository Structure
 
 ```
 cell-classification/
@@ -100,50 +100,50 @@ cell-classification/
 
 ---
 
-## 🚀 How to Run the Project
+## How to Run the Project
 
-### 1️⃣ Clone the repository
+### 1. Clone the repository
 
 ```bash
 git clone https://github.com/mbedjoko/cell-classification.git
 cd cell-classification
 ```
 
-### 2️⃣ Open the notebook
+### 2. Open the notebook
 
 * Launch **Jupyter Notebook** or **JupyterLab**
 * Open `cell-classification.ipynb`
 
-### 3️⃣ Install dependencies
+### 3. Install dependencies
 
 * Install the Python packages required by the notebook
 * Dependencies can be identified by reviewing the import statements in the notebook
 
-### 4️⃣ Run the notebook
+### 4. Run the notebook
 
 * Execute the cells sequentially to reproduce the results
 
 ---
 
-## 📊 Results
+## Results
 
 The notebook produces:
 
 * Trained classification models
 * Visual outputs (plots, predictions, etc.)
 
-⚠️ *Specific performance metrics (accuracy, loss, etc.) are not documented here and should be reviewed directly in the notebook output.*
+*Specific performance metrics (accuracy, loss, etc.) are not documented here and should be reviewed directly in the notebook output.*
 
 ---
 
-## 👤 Author
+## Author
 
 **Mike Bedjoks**
 GitHub: [https://github.com/mbedjoko](https://github.com/mbedjoko)
 
 ---
 
-## 📌 Notes
+## Notes
 
 * This project is suitable as a **portfolio project** for machine learning and data science roles
 * It can be extended with:
